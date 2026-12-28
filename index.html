@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050d15">
+<meta name="description" content="Point your phone at the ticket: a small Earth rises out of it. Watch its next fifty years play out, in either of two futures.">
+<link rel="preload" href="./data/surfaceA.webp" as="image" type="image/webp" crossorigin>
+<link rel="preload" href="./data/surfaceB.webp" as="image" type="image/webp" crossorigin>
+<link rel="preload" href="./data/surfaceC.webp" as="image" type="image/webp" crossorigin>
+<link rel="preload" href="./data/clouds.webp" as="image" type="image/webp" crossorigin>
+<link rel="preload" href="./data/sky.webp" as="image" type="image/webp" crossorigin>
+<link rel="icon" href="./icon.svg">
+<title>Earth 2077: Two Possible Futures</title>
+<meta name="claude:search" content="Interactive 3D Earth with a year slider from 2027 to 2077 and two illustrative futures, unchecked development and SDG-aligned development. Turn the globe, scrub time in either direction, or compare both futures side by side on one planet. A miniature living globe with cities, forests, rivers, smoke and star trails, for learning about climate, pollution and the Sustainable Development Goals.">
+  <script type="module" crossorigin src="./assets/index-BNcEWwtP.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-aeBIlw42.css">
+</head>
+<body>
+<video id="feed" playsinline muted aria-hidden="true"></video>
+<canvas id="view" aria-hidden="true"></canvas>
+<div id="gl"></div>
+<div id="ui" class="intro">
+  <div id="stage"></div>
+  <div id="labels"></div>
+  <header>
+    <button id="about-open" class="quiet" type="button">Illustrative scenario <i aria-hidden="true">?</i></button>
+    <span id="mode" role="status"></span>
+    <button id="sound" class="quiet" type="button" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15 9a4 4 0 0 1 0 6M17.500 6.500a8 8 0 0 1 0 11"/><path class="off" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button>
+    <button id="exit" class="quiet" type="button" hidden>Leave AR</button>
+  </header>
+  <div id="frame" aria-hidden="true"></div>
+  <button id="no-ticket" type="button" hidden>I don't have a ticket</button>
+  <p id="hint" role="status"></p>
+  <section id="intro">
+    <h1>Earth 2077</h1>
+    <p>One planet, two possible futures. Turn time and see what changes.</p>
+    <button id="enter-ar" class="primary" type="button" hidden></button>
+    <button id="basic-ar" type="button" hidden>Use basic camera AR</button>
+    <button id="enter-3d" type="button">Explore in 3D</button>
+    <small id="support"></small>
+  </section>
+  <section id="controls" aria-label="Timeline and pathway">
+    <div class="top">
+      <div class="when"><span id="month">JAN</span><output id="year" for="slider">2027</output></div>
+      <div class="tools">
+        <button id="again" class="quiet" type="button" hidden>Move globe</button>
+        <button id="ar-late" class="quiet" type="button" hidden>Start AR</button>
+        <button id="compare" class="quiet" type="button" aria-pressed="false">Compare</button>
+        <button id="reset" class="quiet" type="button">Reset</button>
+      </div>
+    </div>
+    <div class="track"><button id="play" type="button" aria-pressed="false" aria-label="Play time-lapse"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5v14l11-7z"/><path class="stop" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><div class="ticks" aria-hidden="true"></div><div class="rail" aria-hidden="true"></div><input id="slider" type="range" min="2027" max="2077" step="0.05" value="2027" aria-label="Year"></div>
+    <div class="paths" role="group" aria-label="Pathway">
+      <button id="path-a" class="a" type="button" aria-pressed="true" aria-label="Unchecked development">Unchecked</button>
+      <button id="path-b" class="b" type="button" aria-pressed="false" aria-label="SDG-aligned development">SDG-aligned</button>
+    </div>
+  </section>
+  <dialog id="about">
+    <h2>What you are looking at</h2>
+    <p>Both pathways are illustrative scenarios. They start from the same 2027 planet and show the direction human choices can push it. They are not forecasts, and no year here is a scientific projection.</p>
+    <p>Cities, factories and forests are placed for visibility and do not represent the record of any country.</p>
+    <p>The numbers refer to the United Nations Sustainable Development Goals. This work has not been approved by the United Nations and does not reflect its views.</p>
+    <p>Coastlines: Natural Earth, public domain.</p>
+    <form method="dialog"><button class="primary">Back to Earth</button></form>
+  </dialog>
+</div>
+<div id="load" role="status"><span>Building the planet</span><i></i></div>
+<noscript>This experience needs JavaScript and WebGL 2.</noscript>
+</body>
+</html>
